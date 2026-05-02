@@ -47,8 +47,12 @@ export function Nav() {
           className="group inline-flex items-center gap-3"
           onClick={() => setOpen(false)}
         >
-          <Wordmark size="sm" className="md:hidden" />
-          <Wordmark className="hidden md:inline-flex" />
+          <span className="md:hidden">
+            <Wordmark size="sm" />
+          </span>
+          <span className="hidden md:inline-block">
+            <Wordmark />
+          </span>
         </Link>
 
         {/* Desktop nav links */}
