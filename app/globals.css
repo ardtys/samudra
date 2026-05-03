@@ -35,6 +35,22 @@
   --foreground: #0A0A0A;
 }
 
+/* Dark theme. Flips the surface tones; saturated brand accents stay the same
+   so navy/orange/teal moments remain recognisable. */
+html[data-theme="dark"] {
+  --background: #0A0A0A;
+  --foreground: #FAFAFA;
+  --color-bg: #0A0A0A;
+  --color-bg-dark: #FAFAFA;
+  --color-fg: #FAFAFA;
+  --color-fg-inverse: #0A0A0A;
+  --color-muted: #9CA3AF;
+  --color-muted-light: #6B7280;
+  --color-border: #1F1F22;
+  --color-cream: #1A1812;
+  --color-cream-deep: #25221A;
+}
+
 html, body {
   background: var(--background);
   color: var(--foreground);
@@ -42,6 +58,19 @@ html, body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   font-feature-settings: "ss01", "cv11";
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* When dark, white surfaces (cards, pills) flip to a subtle dark surface so
+   contrast stays acceptable. Shipping `bg-white` everywhere makes that simple. */
+html[data-theme="dark"] .bg-white {
+  background-color: #15151A !important;
+}
+html[data-theme="dark"] .bg-white\/80,
+html[data-theme="dark"] .bg-white\/85,
+html[data-theme="dark"] .bg-white\/90,
+html[data-theme="dark"] .bg-white\/95 {
+  background-color: rgba(21, 21, 26, 0.85) !important;
 }
 
 .tabular {

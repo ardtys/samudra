@@ -33,7 +33,7 @@ export function Act5_SealCompromised({ elapsed }: { elapsed: number }) {
               "Trigger: ExecuteResponseProtocol",
             ],
             txHash: txHashes.tamper,
-            block: txHashes.block,
+            slot: txHashes.slot,
           },
         ]
       : [];

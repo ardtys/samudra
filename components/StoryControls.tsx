@@ -8,11 +8,20 @@ import {
   ChevronLeft,
   ChevronRight,
   RotateCcw,
+  Search,
 } from "lucide-react";
 import type { StoryPlayer } from "@/lib/useStoryPlayer";
 import { Label } from "./primitives/Label";
 
-export function StoryControls({ player }: { player: StoryPlayer }) {
+export function StoryControls({
+  player,
+  onInspect,
+  inspecting = false,
+}: {
+  player: StoryPlayer;
+  onInspect?: () => void;
+  inspecting?: boolean;
+}) {
   const [visible, setVisible] = useState(true);
 
   useEffect(() => {
@@ -45,7 +54,7 @@ export function StoryControls({ player }: { player: StoryPlayer }) {
           className="fixed bottom-8 left-1/2 z-50 -translate-x-1/2"
         >
           <div
-            className="flex h-16 w-[480px] items-center gap-2 rounded-full border border-border bg-white/85 px-4 elevation backdrop-blur-md"
+            className="flex h-16 w-[clamp(420px,90vw,540px)] items-center gap-2 rounded-full border border-border bg-white/85 px-4 elevation backdrop-blur-md"
             role="group"
             aria-label="Demo playback controls"
           >
@@ -87,6 +96,24 @@ export function StoryControls({ player }: { player: StoryPlayer }) {
                 {currentAct?.title}
               </span>
             </div>
+            {onInspect && (
+              <>
+                <span className="block h-7 w-px bg-border" />
+                <button
+                  type="button"
+                  onClick={onInspect}
+                  aria-label="Open inspector"
+                  aria-pressed={inspecting}
+                  className={
+                    inspecting
+                      ? "flex size-10 items-center justify-center rounded-full bg-accent text-fg-inverse"
+                      : "flex size-10 items-center justify-center rounded-full text-fg/70 transition-colors hover:bg-fg/[0.04] hover:text-fg"
+                  }
+                >
+                  <Search className="size-4" strokeWidth={1.5} />
+                </button>
+              </>
+            )}
           </div>
         </motion.div>
       )}

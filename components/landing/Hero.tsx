@@ -6,8 +6,10 @@ import { ArrowRight, Play } from "lucide-react";
 import { LiveTelemetry } from "../brand/LiveTelemetry";
 import { ContractCode } from "../brand/ContractCode";
 import { LandingMap } from "../map/LandingMap";
+import { useT } from "@/lib/i18n";
 
 export function Hero() {
+  const t = useT();
   return (
     <section className="relative w-full overflow-hidden bg-cream/40">
       {/* Soft radial wash + dot grid for warm tropical character */}
@@ -36,7 +38,7 @@ export function Hero() {
             <span className="inline-flex items-center gap-2 rounded-full border border-border bg-white/70 px-3 py-1 backdrop-blur">
               <span className="block size-1.5 rounded-full bg-success animate-pulse" />
               <span className="font-mono text-[10px] uppercase tracking-label font-medium text-fg">
-                Live · 4,829,103 blocks · 12,402 vessels
+                {t("hero.live_strip")}
               </span>
             </span>
           </motion.div>
@@ -47,9 +49,10 @@ export function Hero() {
             transition={{ duration: 0.9, delay: 0.05, ease: [0.16, 1, 0.3, 1] }}
             className="text-[clamp(48px,8vw,108px)] font-bold leading-[0.92] tracking-display text-fg"
           >
-            <span className="text-accent">The digital twin</span>
+            <span className="text-accent">{t("hero.title_a")}</span>
             <br />
-            <span className="text-muted font-light">for </span>maritime trust.
+            <span className="text-muted font-light">{t("hero.title_b")}</span>
+            {t("hero.title_c")}
           </motion.h1>
 
           <motion.p
@@ -58,11 +61,11 @@ export function Hero() {
             transition={{ duration: 0.8, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
             className="max-w-[58ch] text-[clamp(18px,1.45vw,22px)] font-light tracking-subhead text-muted leading-[1.55]"
           >
-            Samudra pairs every Indonesian inter-island shipment with an
-            on-chain replica. Electronic Bills of Lading, GPS, temperature, and
-            seal telemetry, fused in a single smart contract that detects
-            tampering and resolves disputes{" "}
-            <span className="font-medium text-fg">before the ship arrives</span>.
+            {t("hero.subtitle")}{" "}
+            <span className="font-medium text-fg">
+              {t("hero.subtitle_emphasis")}
+            </span>
+            .
           </motion.p>
 
           <motion.div
@@ -80,7 +83,7 @@ export function Hero() {
                 strokeWidth={1.5}
                 fill="currentColor"
               />
-              Watch the 4-minute story
+              {t("hero.watch_story")}
               <ArrowRight
                 className="size-4 transition-transform group-hover:translate-x-0.5"
                 strokeWidth={1.5}
@@ -90,7 +93,7 @@ export function Hero() {
               href="#platform"
               className="inline-flex items-center gap-2 rounded-full border border-border bg-white px-5 py-3 text-[14px] font-medium text-fg transition-colors hover:bg-fg/[0.02]"
             >
-              See the platform
+              {t("hero.see_platform")}
             </a>
           </motion.div>
 
@@ -101,9 +104,9 @@ export function Hero() {
             transition={{ duration: 0.7, delay: 0.45, ease: [0.16, 1, 0.3, 1] }}
             className="flex flex-wrap items-center gap-x-6 gap-y-3 pt-4 font-mono text-[11px] tabular text-muted"
           >
-            <Badge dotClass="bg-accent">EVM compatible</Badge>
+            <Badge dotClass="bg-accent">Solana native · Anchor</Badge>
             <Badge dotClass="bg-success">WHO VVM stage tracking</Badge>
-            <Badge dotClass="bg-ocean-deep">IMO container ID</Badge>
+            <Badge dotClass="bg-ocean-deep">Metaplex eBL NFT</Badge>
             <Badge dotClass="bg-saffron">IPFS evidence anchor</Badge>
           </motion.div>
         </div>

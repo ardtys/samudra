@@ -91,9 +91,9 @@ export function BlockchainLog({
               </ul>
               <div className="mt-1.5 flex items-center gap-3 pl-4 text-[11px]">
                 <HashDisplay hash={evt.txHash} prefix="tx" />
-                {evt.block ? (
+                {evt.slot ? (
                   <span className="text-muted-light">
-                    block #{evt.block.toLocaleString("en-US")}
+                    slot #{evt.slot.toLocaleString("en-US")}
                   </span>
                 ) : null}
               </div>

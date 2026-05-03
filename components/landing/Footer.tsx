@@ -11,9 +11,9 @@ export function Footer() {
           <div className="md:col-span-5">
             <Wordmark size="lg" />
             <p className="mt-6 max-w-[44ch] text-[14px] font-light leading-[1.6] text-muted">
-              The digital twin for maritime trust. A hackathon prototype
-              demonstrating how electronic Bills of Lading, IoT telemetry, and
-              smart contracts can collapse weeks of inter-island dispute into
+              The digital twin for maritime trust. A Solana program that
+              fuses electronic Bills of Lading, IoT telemetry, and parametric
+              insurance to collapse weeks of inter-island dispute into
               minutes, built for the Indonesian archipelago.
             </p>
           </div>
@@ -52,9 +52,10 @@ export function Footer() {
           <div className="md:col-span-3">
             <Label>Stack</Label>
             <ul className="mt-4 flex flex-col gap-2 text-[14px] font-light text-muted">
-              <li>· EVM-compatible smart contracts</li>
+              <li>· Solana program · Anchor / Rust</li>
+              <li>· Metaplex eBL NFT</li>
               <li>· IoT telemetry attestations</li>
-              <li>· Parametric insurance</li>
+              <li>· Parametric insurance via CPI</li>
               <li>· IPFS evidence anchor</li>
             </ul>
           </div>

@@ -72,8 +72,8 @@ export function Platform() {
                 value={`${shipment.tempRangeMin}°C – ${shipment.tempRangeMax}°C`}
               />
               <Row
-                label="Hash"
-                value={<HashDisplay hash={shipment.ebLHash} />}
+                label="Mint"
+                value={<HashDisplay hash={shipment.ebLMint} />}
               />
               <Row
                 label="Status"

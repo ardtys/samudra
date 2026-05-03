@@ -31,7 +31,7 @@ export function Act6_AutomatedResponse({ elapsed }: { elapsed: number }) {
           label: "Payout",
           value: (
             <span className="font-medium">
-              {formatCurrency(shipment.declaredValue)} → {actors.shipper.name}
+              {formatCurrency(shipment.declaredValue)} {shipment.currencyLabel} → {actors.shipper.name}
             </span>
           ),
         },

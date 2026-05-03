@@ -47,12 +47,12 @@ export function Act2_DepartureNormal({ elapsed }: { elapsed: number }) {
             transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
             className="absolute right-12 top-12 w-[360px] rounded-[12px] border border-border bg-white px-5 py-4 elevation"
           >
-            <Label>Smart Contract</Label>
+            <Label>Samudra program</Label>
             <div className="mt-3 flex flex-col gap-2 text-[13px] font-light">
               <Row label="Token" value={`#${shipment.ebLTokenId}`} />
               <Row
-                label="Hash"
-                value={<HashDisplay hash={shipment.ebLHash} />}
+                label="Mint"
+                value={<HashDisplay hash={shipment.ebLMint} />}
               />
               <Row
                 label="Status"
@@ -63,10 +63,10 @@ export function Act2_DepartureNormal({ elapsed }: { elapsed: number }) {
                 value="GPS · TEMP · SEAL"
               />
               <Row
-                label="Block"
+                label="Slot"
                 value={
                   <span className="tabular text-muted">
-                    #{shipment.issuedBlock.toLocaleString("en-US")}
+                    #{shipment.issuedSlot.toLocaleString("en-US")}
                   </span>
                 }
               />

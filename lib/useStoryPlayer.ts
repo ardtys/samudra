@@ -26,6 +26,23 @@ export type StoryPlayer = PlayerState &
     totalDuration: number;
   };
 
+// Resolves a ?act=N permalink into a 0-based index. Only safe to call on
+// the client — guarded by `typeof window` so any accidental SSR call returns
+// the default. Initial state is always 0 so the prerendered HTML matches the
+// first client render; the deep-link is applied in a mount effect below.
+function readUrlActIndex(): number {
+  if (typeof window === "undefined") return 0;
+  try {
+    const raw = new URLSearchParams(window.location.search).get("act");
+    if (raw == null) return 0;
+    const n = parseInt(raw, 10);
+    if (Number.isNaN(n)) return 0;
+    return Math.max(0, Math.min(acts.length - 1, n - 1));
+  } catch {
+    return 0;
+  }
+}
+
 export function useStoryPlayer(autoStartDelayMs = 600): StoryPlayer {
   const [currentActIndex, setCurrentActIndex] = useState(0);
   const [elapsedInAct, setElapsedInAct] = useState(0);
@@ -150,13 +167,34 @@ export function useStoryPlayer(autoStartDelayMs = 600): StoryPlayer {
     play();
   }, [play, seekToAct]);
 
-  // Auto-start on mount.
+  // Auto-start on mount. URL deep-link `?act=N` is applied here (not at
+  // useState init) so the SSR/initial-render output stays consistent with
+  // the client and we avoid React hydration mismatches.
   useEffect(() => {
     if (startedRef.current) return;
     startedRef.current = true;
+    const urlIdx = readUrlActIndex();
+    if (urlIdx > 0) {
+      actIndexRef.current = urlIdx;
+      // Updating state inside an effect is intentional here: this is a
+      // one-shot post-hydration sync with an external system (the URL).
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setCurrentActIndex(urlIdx);
+    }
     const id = window.setTimeout(() => play(), autoStartDelayMs);
     return () => window.clearTimeout(id);
   }, [autoStartDelayMs, play]);
+
+  // Mirror current act to the URL so links can be shared. Skipped during the
+  // very first render so we don't clobber a deep-link before the auto-start
+  // effect has read it.
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    if (!startedRef.current) return;
+    const url = new URL(window.location.href);
+    url.searchParams.set("act", String(currentActIndex + 1));
+    window.history.replaceState({}, "", url);
+  }, [currentActIndex]);
 
   // Cleanup on unmount.
   useEffect(() => {

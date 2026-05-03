@@ -5,16 +5,20 @@ import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowUpRight, ArrowRight, Menu, X, Play } from "lucide-react";
 import { Wordmark } from "../brand/Logo";
-
-const links = [
-  { href: "#problem", label: "The problem" },
-  { href: "#platform", label: "Platform" },
-  { href: "#archipelago", label: "Archipelago" },
-  { href: "#capabilities", label: "Capabilities" },
-];
+import { ThemeToggle, LangToggle } from "./PrefsToggle";
+import { useT } from "@/lib/i18n";
 
 export function Nav() {
+  const t = useT();
   const [open, setOpen] = useState(false);
+
+  const links = [
+    { href: "#problem", label: t("nav.problem") },
+    { href: "#platform", label: t("nav.platform") },
+    { href: "#architecture", label: "How it works" },
+    { href: "#archipelago", label: t("nav.archipelago") },
+    { href: "/playground", label: t("nav.playground") },
+  ];
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -56,7 +60,7 @@ export function Nav() {
         </Link>
 
         {/* Desktop nav links */}
-        <nav className="hidden items-center gap-8 md:flex">
+        <nav className="hidden items-center gap-8 lg:flex">
           {links.map((l) => (
             <a
               key={l.href}
@@ -68,13 +72,19 @@ export function Nav() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1">
+          <span className="hidden md:inline-flex">
+            <LangToggle />
+          </span>
+          <span className="hidden md:inline-flex">
+            <ThemeToggle />
+          </span>
           <Link
             href="/demo"
-            className="group inline-flex items-center gap-1.5 rounded-full bg-fg px-3 py-2 text-[13px] font-medium text-fg-inverse transition-transform hover:scale-[1.02] active:scale-[0.98] md:px-4"
+            className="group ml-1 inline-flex items-center gap-1.5 rounded-full bg-fg px-3 py-2 text-[13px] font-medium text-fg-inverse transition-transform hover:scale-[1.02] active:scale-[0.98] md:px-4"
           >
-            <span className="hidden sm:inline">Watch demo</span>
-            <span className="sm:hidden">Demo</span>
+            <span className="hidden sm:inline">{t("nav.watch_demo")}</span>
+            <span className="sm:hidden">{t("nav.demo")}</span>
             <ArrowUpRight
               className="size-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
               strokeWidth={1.75}
@@ -120,6 +130,15 @@ export function Nav() {
                   {l.label}
                 </a>
               ))}
+              <div className="mt-2 flex items-center justify-between rounded-[10px] border border-border px-3 py-2">
+                <span className="text-[12px] tracking-label uppercase font-medium text-muted">
+                  Preferences
+                </span>
+                <span className="flex items-center gap-1">
+                  <LangToggle />
+                  <ThemeToggle />
+                </span>
+              </div>
               <Link
                 href="/demo"
                 onClick={() => setOpen(false)}
@@ -130,7 +149,7 @@ export function Nav() {
                   strokeWidth={1.5}
                   fill="currentColor"
                 />
-                Watch the 4-minute demo
+                {t("nav.watch_demo")}
                 <ArrowRight className="size-3.5" strokeWidth={1.5} />
               </Link>
             </nav>

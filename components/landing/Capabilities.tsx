@@ -17,7 +17,7 @@ const items = [
   {
     icon: FileLock2,
     title: "eBL tokenization",
-    body: "Trade documents become ERC-721 instruments. Endorsement, transfer, and surrender are on-chain operations, not faxed PDFs.",
+    body: "Trade documents become Metaplex NFTs on Solana. Endorsement, transfer, and surrender are on-chain operations, not faxed PDFs.",
     color: "text-accent",
     bg: "bg-accent/8",
   },

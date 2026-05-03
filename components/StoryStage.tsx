@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronLeft } from "lucide-react";
 import { useStoryPlayer } from "@/lib/useStoryPlayer";
@@ -13,6 +14,8 @@ import { ActHeader } from "./ActHeader";
 import { CaptionStrip } from "./CaptionStrip";
 import { MapBackdrop } from "./MapBackdrop";
 import { DemoMobileFallback } from "./DemoMobileFallback";
+import { InspectorPanel } from "./InspectorPanel";
+import { ReplayCard } from "./scenes/ReplayCard";
 import { Act1_Introduction } from "./scenes/Act1_Introduction";
 import { Act2_DepartureNormal } from "./scenes/Act2_DepartureNormal";
 import { Act3_FirstAnomaly } from "./scenes/Act3_FirstAnomaly";
@@ -29,6 +32,30 @@ export function StoryStage() {
 
 function DemoFullStage() {
   const player = useStoryPlayer();
+  const [inspecting, setInspecting] = useState(false);
+
+  // Auto-pause story while the inspector is open so the dump matches the frame
+  // the user is looking at.
+  useEffect(() => {
+    if (inspecting && player.isPlaying) player.pause();
+  }, [inspecting, player]);
+
+  // Allow "i" keyboard shortcut to toggle.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (
+        e.target instanceof HTMLInputElement ||
+        e.target instanceof HTMLTextAreaElement
+      )
+        return;
+      if (e.key === "i" || e.key === "I") {
+        e.preventDefault();
+        setInspecting((v) => !v);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
 
   const SceneComponents = [
     Act1_Introduction,
@@ -81,8 +108,18 @@ function DemoFullStage() {
 
       <ActHeader player={player} />
       <CaptionStrip player={player} />
-      <StoryControls player={player} />
+      <ReplayCard player={player} />
+      <StoryControls
+        player={player}
+        onInspect={() => setInspecting((v) => !v)}
+        inspecting={inspecting}
+      />
       <KeyboardHints />
+      <InspectorPanel
+        open={inspecting}
+        onClose={() => setInspecting(false)}
+        player={player}
+      />
     </div>
   );
 }

@@ -141,14 +141,28 @@ const beats: Record<string, Beat[]> = {
   ],
 };
 
+// Per-act ms threshold after which the caption strip hides. The strip would
+// otherwise collide with each scene's bottom-area content (closing typography,
+// contract panels, the state machine in Act 6, the ReplayCard in Act 7).
+// Each value is tuned so the strip clears the moment the scene's bottom
+// region starts populating.
+const HIDE_AFTER_MS: Record<string, number> = {
+  introduction: 22000,
+  departure: 31000,
+  "gps-anomaly": 25000,
+  temperature: 28000,
+  seal: 28000,
+  response: 25000,
+  impact: 37000,
+};
+
 export function CaptionStrip({ player }: { player: StoryPlayer }) {
   const act = player.acts[player.currentActIndex];
   const seconds = player.elapsedInAct / 1000;
   const list = beats[act?.id ?? ""] ?? [];
 
-  // Hide during dramatic closing seconds so on-stage typography lands cleanly.
-  const remaining = act ? act.duration - player.elapsedInAct : 0;
-  const inClosing = remaining < 8000;
+  const hideAfter = HIDE_AFTER_MS[act?.id ?? ""] ?? 99_999;
+  const inClosing = player.elapsedInAct >= hideAfter;
 
   let active: Beat | undefined;
   for (const b of list) {

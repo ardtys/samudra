@@ -43,7 +43,7 @@ export type BlockchainEvent = {
   severity: "info" | "low" | "high" | "critical";
   details: string[];
   txHash: string;
-  block?: number;
+  slot?: number;
 };
 
 export type Actor = {

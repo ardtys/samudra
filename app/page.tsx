@@ -2,6 +2,7 @@ import { Nav } from "@/components/landing/Nav";
 import { Hero } from "@/components/landing/Hero";
 import { Problem } from "@/components/landing/Problem";
 import { Platform } from "@/components/landing/Platform";
+import { Architecture } from "@/components/landing/Architecture";
 import { Archipelago } from "@/components/landing/Archipelago";
 import { Capabilities } from "@/components/landing/Capabilities";
 import { StoryPreview } from "@/components/landing/StoryPreview";
@@ -16,6 +17,7 @@ export default function Page() {
       <Hero />
       <Problem />
       <Platform />
+      <Architecture />
       <Archipelago />
       <Capabilities />
       <StoryPreview />

@@ -122,21 +122,21 @@ export function Act7_Impact({ elapsed }: { elapsed: number }) {
         )}
       </AnimatePresence>
 
+      {/* Brand footer — hidden once the ReplayCard (which appears at t>=42)
+          takes over the bottom region. */}
       <AnimatePresence>
-        {t >= 38 && (
+        {t >= 38 && t < 41 && (
           <motion.div
             key="footer"
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0 }}
             transition={{ duration: 0.7 }}
             className="absolute bottom-28 left-1/2 -translate-x-1/2 text-center"
           >
             <div className="text-[20px] font-medium text-fg">Samudra</div>
             <div className="mt-1 text-[14px] font-light text-muted">
               Built for Indonesia. Built for trust. Built on-chain.
-            </div>
-            <div className="mt-6 text-[10px] uppercase tracking-label font-medium text-muted-light">
-              Hackathon Demo · Team Samudra
             </div>
           </motion.div>
         )}
